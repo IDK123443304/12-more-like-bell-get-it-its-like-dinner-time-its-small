@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="wrapper">
+        <h1>StopWATCH</h1>
+        <p><span id="seconds">00</span>
+            <span id="milliseconds">00</span></p>
+            <button id="start">Start</button>
+            <button id="stop">Stop</button>
+            <button id="reset">Reset</button>
+    </div>
+    <script>
+        window.onload = function() {
+            var seconds = 0;
+            var milliseconds = 0;
+            var appendseconds = document.getElementById("seconds");
+            var appendmilliseconds = document.getElementById("milliseconds");
+            var start= document.getElementById("start");
+            var stop = document.getElementById("stop");
+            var reset = document.getElementById("reset");
+            var Interval;
+
+            start.onclick = function() {
+                clearInterval(Interval);
+                Interval = setInterval(startTimer, 10);
+            }
+
+            stop.onclick = function() {
+                clearInterval(Interval);
+            }
+
+             reset.onclick = function() {
+                seconds = 0;
+                milliseconds = 0;
+                appendseconds.innerHTML = "00";
+                  clearInterval(Interval);
+                appendmilliseconds.innerHTML = "00";
+            }
+            
+function startTimer(){
+
+milliseconds++;
+
+if(milliseconds <= 9){
+
+appendmilliseconds.innerHTML = "0" + milliseconds;
+
+}
+
+if (milliseconds > 9){
+
+appendmilliseconds.innerHTML = milliseconds;
+
+}
+
+if (milliseconds > 99) {
+
+seconds++;
+
+appendseconds.innerHTML = "0" + seconds;
+
+milliseconds = 0;
+
+appendmilliseconds.innerHTML = "00" ;
+
+}
+
+if (seconds > 9){
+
+appendseconds.innerHTML = seconds;
+
+}
+
+}
+        }
+    </script>
+</body>
+</html>
